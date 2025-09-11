@@ -31,12 +31,12 @@ class PPOWrapper(nn.Module):
 
         return policy_logits, value
 
-def train_alphazero(normalize, model, ppo_args, resnet_args, args):
+def train_alphazero(normalize, model_name, ppo_args, resnet_args, args):
     jamb_simulator = JambSimulator(normalize=normalize)
 
     device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
 
-    if model == 'PPO':
+    if model_name == 'PPO':
         ppo_model = MaskablePPO.load(ppo_args['model_path'], device=device)
         model = PPOWrapper(ppo_model)
         model.to(device)
@@ -46,7 +46,7 @@ def train_alphazero(normalize, model, ppo_args, resnet_args, args):
     optimizer = torch.optim.Adam(model.parameters(), lr=0.001, weight_decay=1e-4)
 
     alphaZero = AlphaZeroParallel(model, optimizer, jamb_simulator, device, args)
-    alphaZero.learn(name=model+args['name'])
+    alphaZero.learn(name=model_name+args['name'])
 
 if __name__ == "__main__":
 
