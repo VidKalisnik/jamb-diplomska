@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Jamb</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="header">
+        <div style="display: flex; flex-direction: column">
+          <h1>Jamb</h1>
+        </div>
+        <div id="header-buttons">
+          <button id="save-scoreboard" class="button secondary">Save Scoreboard</button>
+          <button id="reset" class="button secondary">Reset</button>
+        </div>
+      </div>
+
+      <!-- Model selector -->
+      <div id="model-section" style="margin-top: 12px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <!-- Regular Models -->
+          <div id="regular-models" style="display: none">
+            <label
+              >Models:
+              <select id="regular-model-select"></select>
+              <button id="regular-model-select-btn" class="button secondary" style="margin-left: 8px">Select</button>
+            </label>
+          </div>
+
+          <!-- JambAgent Models -->
+          <div id="jamb-agent-models" style="display: none">
+            <label
+              >JambAgent Models:
+              <select id="jamb-agent-model-select"></select>
+              <button id="jamb-agent-model-select-btn" class="button secondary" style="margin-left: 8px">Select</button>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model suggestion displayed under model selector -->
+      <div id="model-suggestion-top" style="margin-top: 8px; font-weight: 700"></div>
+      <div id="roll-suggestion-top" style="margin-top: 4px; font-size: 13px; color: #444"></div>
+
+      <!-- Dice Keep Suggestions -->
+      <div id="dice-keep-suggestions" style="margin-top: 10px">
+        <h3>Top 5 dice-keep by Expected Value</h3>
+        <div id="dice-keep-content">
+          <p>No dice keep suggestions available</p>
+        </div>
+      </div>
+
+      <!-- Action Probabilities -->
+      <div id="action-probabilities" class="dev-only" style="margin-top: 10px">
+        <h3>Action Probabilities</h3>
+        <div id="action-probabilities-content">
+          <p>No action probabilities available</p>
+        </div>
+      </div>
+
+      <div id="controls">
+        <button id="roll" class="button primary">Roll</button>
+        <div id="roll-count">Roll: 0</div>
+        <!-- Dev toggle to allow forcing scores from frontend for testing -->
+        <button id="dev-toggle" class="button secondary" style="margin-left: 12px">Dev: OFF</button>
+      </div>
+
+      <div id="dice"></div>
+
+      <!-- Total Score - Prominently displayed above scorecards -->
+      <div id="total-score-container" style="text-align: center; margin: 20px 0">
+        <div id="total-score" class="total-score">Total: 0</div>
+      </div>
+
+      <div id="scorecards"></div>
+
+      <div id="scorecard-totals"></div>
+
+      <!-- Observation (from env) -->
+      <div id="observation" class="dev-only" style="margin-top: 20px">
+        <h3>Observation</h3>
+        <pre id="obs-json">-</pre>
+      </div>
+
+      <!-- Action Masks (from env) -->
+      <div id="action-masks" class="dev-only" style="margin-top: 10px">
+        <h3>Action Masks</h3>
+        <pre id="masks-json">-</pre>
+      </div>
+
+      <!-- Model Prediction -->
+      <div id="model-prediction" class="dev-only" style="margin-top: 10px">
+        <h3>Model Prediction</h3>
+        <pre id="model-predict-json">-</pre>
+      </div>
+
+      <!-- Action history for debugging: shows each action (int + decoded) -->
+      <div id="history" class="dev-only" style="margin-top: 20px">
+        <h3>Action History</h3>
+        <div id="history-list">No actions yet</div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
